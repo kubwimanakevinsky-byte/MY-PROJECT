@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart School Store</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; line-height: 1.6; background: #f8fafc; }
+    nav { background: #1e3a8a; color: white; padding: 1rem; position: sticky; top: 0; z-index: 100; }
+    nav ul { list-style: none; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+    nav a { color: white; text-decoration: none; font-weight: bold; cursor: pointer; }
+    nav a:hover { color: #60a5fa; }
+
+    .section { display: none; padding: 60px 20px; }
+    .section.active { display: block; }
+
+    /* Updated Hero Section */
+    .hero {
+      background: #1e3a8a;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+    }
+    .hero-content {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      max-width: 1300px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .hero-image {
+      flex: 1;
+      min-width: 300px;
+      position: relative;
+    }
+    .hero-image img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(30, 58, 138, 0.85);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+    }
+    .hero-text h1 {
+      font-size: 3.5rem;
+      margin-bottom: 15px;
+    }
+    .hero-text p {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      opacity: 0.95;
+    }
+
+    .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; max-width: 1300px; margin: 30px auto; }
+    .product-card { background: white; border: 1px solid #ddd; padding: 15px; border-radius: 12px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: 0.3s; }
+    .product-card:hover { transform: translateY(-8px); }
+    .product-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; }
+
+    button { background: #1e3a8a; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 10px; font-weight: bold; }
+    button:hover { background: #2563eb; }
+
+    .form-container { max-width: 650px; margin: 40px auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+    input, select { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+    .cart-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #eee; }
+    .total { font-size: 1.5rem; font-weight: bold; color: #1e3a8a; text-align: center; margin: 20px 0; }
+    #payNowBtn { position: fixed; bottom: 20px; right: 20px; background: #22c55e; color: white; padding: 14px 25px; border-radius: 50px; font-size: 1.1rem; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.2); display: none; z-index: 1000; border: none; cursor: pointer; }
+    .error { color: #ef4444; background: #fee2e2; padding: 12px; border-radius: 6px; margin: 10px 0; text-align: center; font-weight: bold; }
+    footer { background: #111; color: white; text-align: center; padding: 30px; margin-top: 50px; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a onclick="showSection('home')">Home</a></li>
+      <li><a onclick="showSection('about')">About</a></li>
+      <li><a onclick="showSection('shop')">Shop</a></li>
+      <li><a onclick="showSection('login')">Login</a></li>
+      <li><a onclick="showSection('payment')">Payment</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME - Updated -->
+  <section id="home" class="section active">
+    <div class="hero">
+      <div class="hero-content">
+        
+        <!-- Left Side Image -->
+        <div class="hero-image">
+          <img src="https://picsum.photos/id/1015/800/900" alt="GS MWENDO TSS School">
+          <div class="hero-overlay">GS MWENDO TSS</div>
+        </div>
+
+        <!-- Right Side Text -->
+        <div class="hero-text">
+          <h1>Welcome to Smart School Store</h1>
+          <p>Your trusted partner for quality school supplies in Rwanda.</p>
+          <p>We provide laptops, uniforms, books, backpacks, stationery and many more at affordable prices to help students succeed.</p>
+          
+          <button onclick="showSection('shop')" style="font-size: 1.3rem; padding: 16px 40px; margin-top: 20px;">
+            Start Shopping Now →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="form-container" style="text-align:center; max-width:700px;">
+      <h2>About Us</h2>
+      <p>Smart School Store is a modern online platform dedicated to providing high-quality, affordable school supplies to students, parents, and schools across Rwanda.</p>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shop" class="section">
+    <h2 style="text-align:center; margin-bottom:40px; font-size:2.3rem;">Our Products</h2>
+    <div class="products">
+      <div class="product-card">
+        <img src="c:\Users\mugisha patrick\Downloads\laptop.jpg" alt="Laptop">
+        <h3>School Laptop</h3><p><strong>450,000 RWF</strong></p>
+        <button onclick="addToCart('School Laptop', 450000)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="c:\Users\mugisha patrick\Downloads\school books.webp" alt="Books">
+        <h3>School Textbooks Set</h3><p><strong>5,000 RWF</strong></p>
+        <button onclick="addToCart('School Textbooks Set', 5000)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="c:\Users\mugisha patrick\Downloads\unform.jpg" alt="Uniform">
+        <h3>School Uniform</h3><p><strong>9,000 RWF</strong></p>
+        <button onclick="addToCart('School Uniform', 9000)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="c:\Users\mugisha patrick\Downloads\School Backpack.webp" alt="Backpack">
+        <h3>School Backpack</h3><p><strong>10,000 RWF</strong></p>
+        <button onclick="addToCart('School Backpack', 10000)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="c:\Users\mugisha patrick\Downloads\Notebooks.webp" alt="Notebooks">
+        <h3>Exercise Books (Pack of 10)</h3><p><strong>500 RWF</strong></p>
+        <button onclick="addToCart('Exercise Books Pack', 500)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="c:\Users\mugisha patrick\Downloads\pens high.webp" alt="Pens">
+        <h3>Ballpoint Pens (Pack of 12)</h3><p><strong>350 RWF</strong></p>
+        <button onclick="addToCart('Ballpoint Pens Pack', 350)">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="c:\Users\mugisha patrick\Downloads\Scientific Calculator.webp" alt="Calculator">
+        <h3>Scientific Calculator</h3><p><strong>1,500 RWF</strong></p>
+        <button onclick="addToCart('Scientific Calculator', 1500)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGIN, PAYMENT & Footer remain the same -->
+  <!-- LOGIN -->
+  <section id="login" class="section">
+    <div class="form-container">
+      <h2 style="text-align:center;">Login</h2>
+      <form>
+        <input type="email" placeholder="Email Address" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- PAYMENT -->
+  <section id="payment" class="section">
+    <div class="form-container">
+      <h2 style="text-align:center;">Complete Your Payment</h2>
+      <h3>Items in Cart</h3>
+      <div id="cart-items"></div>
+      <div class="total" id="total-amount">Total: 0 RWF</div>
+
+      <h3 style="margin-top:25px;">Enter Amount to Pay</h3>
+      <input type="number" id="payAmount" placeholder="Enter amount in RWF" min="0">
+      <div id="payment-error" class="error" style="display:none;"></div>
+
+      <h3 style="margin-top:25px;">Choose Payment Method</h3>
+      
+      <div class="payment-option">
+        <h4>💰 Mobile Money</h4>
+        <select>
+          <option>MTN MoMo</option>
+          <option>Airtel Money</option>
+        </select>
+        <input type="tel" placeholder="Phone Number (078XXXXXXXX)">
+      </div>
+
+      <div class="payment-option">
+        <h4>🏦 Bank Transfer</h4>
+        <select id="bankSelect">
+          <option value="">Select Bank</option>
+          <option>Bank of Kigali (BK)</option>
+          <option>Equity Bank</option>
+          <option>I&M Bank</option>
+          <option>Ecobank</option>
+          <option>Stanbic Bank</option>
+          <option>Access Bank</option>
+          <option>COGEBANK</option>
+          <option>GT Bank</option>
+        </select>
+        <input type="text" id="accountNumber" placeholder="Account Number">
+        <input type="text" placeholder="Account Name (Optional)">
+      </div>
+
+      <button onclick="confirmPayment()" style="width:100%; padding:15px; font-size:1.1rem; margin-top:25px;">
+        Confirm & Pay Now
+      </button>
+    </div>
+  </section>
+
+  <!-- Floating Pay Now Button -->
+  <button id="payNowBtn" onclick="showSection('payment')">🛒 Pay Now</button>
+
+  <footer>
+    <p>&copy; 2026 Smart School Store - Kigali, Rwanda | Tel: +250 788 123 456</p>
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function showSection(sectionId) {
+      document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+      if (sectionId === 'payment') updatePaymentPage();
+    }
+
+    function addToCart(name, price) {
+      cart.push({name, price});
+      alert(name + " has been added to your cart 🛒");
+      updatePayNowButton();
+    }
+
+    function updatePayNowButton() {
+      document.getElementById('payNowBtn').style.display = cart.length > 0 ? 'block' : 'none';
+    }
+
+    function updatePaymentPage() {
+      const container = document.getElementById('cart-items');
+      const totalEl = document.getElementById('total-amount');
+      container.innerHTML = '';
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="text-align:center; color:#666;">Your cart is empty</p>';
+        totalEl.textContent = 'Total: 0 RWF';
+        return;
+      }
+
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price;
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `<span>${item.name}</span><span><strong>${item.price.toLocaleString()} RWF</strong></span>`;
+        container.appendChild(div);
+      });
+
+      totalEl.textContent = `Total: ${total.toLocaleString()} RWF`;
+      document.getElementById('payAmount').value = total;
+    }
+
+    function confirmPayment() {
+      if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      const enteredAmount = parseFloat(document.getElementById('payAmount').value) || 0;
+      const errorDiv = document.getElementById('payment-error');
+
+      if (enteredAmount < total) {
+        errorDiv.style.display = 'block';
+        errorDiv.textContent = `❌ The amount entered is insufficient! You need to pay ${total.toLocaleString()} RWF`;
+        return;
+      }
+
+      errorDiv.style.display = 'none';
+      alert('✅ Payment Successful! Thank you for shopping with Smart School Store.');
+      cart = [];
+      updatePayNowButton();
+      showSection('home');
+    }
+
+    showSection('home');
+  </script>
+</body>
+</html>
